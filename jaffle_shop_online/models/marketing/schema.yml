@@ -177,6 +177,8 @@ models:
               time_bucket:
                 period: day
                 count: 1
+              config:
+                tags: ["test"]
 
   - name: marketing_ads
     description: "This table contains information on the ad spend, by source, medium
