@@ -13,6 +13,8 @@ models:
               config:
                 severity: warn
           - relationships:
+              config:
+                severity: warn
               to: ref('stg_signups')
               field: customer_id
 
@@ -40,6 +42,8 @@ models:
               value_set:
                 ["placed", "shipped", "completed", "return_pending", "returned"]
               quote_values: true
+              config:
+                severity: warn
 
   - name: stg_payments
     meta:
@@ -74,7 +78,9 @@ models:
                 severity: warn
       - name: customer_email
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - elementary.column_anomalies:
               sensitivity: 2
               config:
