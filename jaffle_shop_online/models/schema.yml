@@ -20,6 +20,7 @@ models:
               config:
                 severity: warn
                 owner: ["@data-ops"]
+                tags: ["test"]
               to: ref('stg_signups')
               field: customer_id
 
@@ -47,9 +48,11 @@ models:
           - unique:
               config:
                 owner: ["@data-ops"]
+                tags: ["test"]
           - elementary.column_anomalies:
               config:
                 owner: ["@data-ops"]
+                tags: ["test"]
               column_anomalies:
                 - missing_count
 
@@ -72,7 +75,7 @@ models:
             - customer_id
           config:
             owner: ["@data-ops"]
-            tags: ["stability"]
+            tags: ["stability", "test"]
     columns:
       - name: order_id
         description: This is a unique identifier for an order
@@ -84,6 +87,7 @@ models:
               config:
                 severity: warn
                 owner: ["@data-ops"]
+                tags: ["test"]
               to: ref('customers')
               field: customer_id
 
@@ -95,7 +99,7 @@ models:
         tests:
           - accepted_values:
               config:
-                tags: ["customer_success"]
+                tags: ["customer_success", "test"]
                 severity: warn
                 owner: ["@data-ops"]
               values: ["placed", "shipped", "completed", "return_pending", "returned"]
@@ -105,6 +109,7 @@ models:
               config:
                 severity: warn
                 owner: ["@data-ops"]
+                tags: ["test"]
 
       - name: amount
         description: Total amount (AUD) of the order
@@ -134,6 +139,7 @@ models:
       - elementary.schema_changes:
           config:
             owner: ["@finance-team"]
+            tags: ["test"]
     columns:
       - name: order_id
         description: This is a unique identifier for an order
@@ -145,6 +151,7 @@ models:
               config:
                 severity: warn
                 owner: ["@customer-team"]
+                tags: ["test"]
               to: ref('customers')
               field: customer_id
 
@@ -158,6 +165,7 @@ models:
               config:
                 severity: warn
                 owner: ["@customer-team"]
+                tags: ["test"]
               values: ["return_pending", "returned"]
 
       - name: amount
@@ -166,6 +174,7 @@ models:
           - elementary.column_anomalies:
               config:
                 owner: ["@finance-team"]
+                tags: ["test"]
               column_anomalies:
                 - zero_count
                 - zero_percent
@@ -192,7 +201,9 @@ models:
         timestamp_column: "order_date"
 
     tests:
-      - elementary.schema_changes_from_baseline
+      - elementary.schema_changes_from_baseline:
+          config:
+            tags: ["test"]
     columns:
       - name: order_id
         description: This is a unique identifier for an order
@@ -205,6 +216,7 @@ models:
               config:
                 severity: warn
                 owner: ["@customer-team"]
+                tags: ["test"]
               to: ref('customers')
               field: customer_id
 
@@ -218,6 +230,7 @@ models:
               config:
                 severity: warn
                 owner: ["@finance-team"]
+                tags: ["test"]
               values: ["shipped", "return_pending"]
 
       - name: amount
@@ -227,6 +240,7 @@ models:
               config:
                 severity: warn
                 owner: ["@finance-team"]
+                tags: ["test"]
               column_anomalies:
                 - zero_count
                 - zero_percent
