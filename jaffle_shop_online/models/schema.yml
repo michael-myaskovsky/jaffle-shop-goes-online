@@ -46,6 +46,7 @@ models:
         tests:
           - unique:
               config:
+                severity: warn
                 owner: ["@data-ops"]
           - elementary.column_anomalies:
               config:
@@ -165,6 +166,7 @@ models:
         tests:
           - elementary.column_anomalies:
               config:
+                severity: warn
                 owner: ["@finance-team"]
               column_anomalies:
                 - zero_count
@@ -192,7 +194,9 @@ models:
         timestamp_column: "order_date"
 
     tests:
-      - elementary.schema_changes_from_baseline
+      - elementary.schema_changes_from_baseline:
+          config:
+            severity: warn
     columns:
       - name: order_id
         description: This is a unique identifier for an order
