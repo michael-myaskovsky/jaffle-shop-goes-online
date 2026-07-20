@@ -20,7 +20,7 @@ models:
     meta:
       owner: "@sales-team"
     config:
-      tags: ["staging", "finance", "sales"]
+      tags: ["staging", "fin", "sales"]
       elementary:
         timestamp_column: "order_date"
     columns:
@@ -45,7 +45,7 @@ models:
     meta:
       owner: "@finance-team"
     config:
-      tags: ["staging", "finance"]
+      tags: ["staging", "fin"]
     columns:
       - name: payment_id
         tests:
