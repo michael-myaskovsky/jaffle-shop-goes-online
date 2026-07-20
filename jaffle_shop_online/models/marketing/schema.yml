@@ -6,7 +6,7 @@ models:
     meta:
       owner: "@marketing-team"
     config:
-      tags: ["marketing", "finance", "finance-data-product"]
+      tags: ["marketing", "fin", "finance-data-product"]
       elementary:
         timestamp_column: "day"
     columns:
@@ -127,7 +127,7 @@ models:
       owner: "@finance-team"
     config:
       tags:
-        - "finance"
+        - "fin"
         - "finance-data-product"
       elementary:
         timestamp_column: "day"
@@ -184,7 +184,7 @@ models:
     meta:
       owner: "@marketing-team"
     config:
-      tags: ["marketing", "finance"]
+      tags: ["marketing", "fin"]
       elementary:
         timestamp_column: "date"
     columns:
@@ -258,7 +258,7 @@ models:
     meta:
       owner: "@marketing-team"
     config:
-      tags: ["marketing", "finance", "pii"]
+      tags: ["marketing", "fin", "pii"]
       elementary:
         timestamp_column: "converted_at"
     columns:

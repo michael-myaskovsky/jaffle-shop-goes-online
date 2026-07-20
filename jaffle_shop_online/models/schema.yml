@@ -62,7 +62,7 @@ models:
     meta:
       owner: "@sales-team"
     config:
-      tags: ["finance", "sales"]
+      tags: ["fin", "sales"]
       elementary:
         timestamp_column: "order_date"
 
@@ -126,7 +126,7 @@ models:
     meta:
       owner: "@sales-team"
     config:
-      tags: ["finance"]
+      tags: ["fin"]
       elementary:
         timestamp_column: "order_date"
 
@@ -187,7 +187,7 @@ models:
     meta:
       owner: "@sales-team"
     config:
-      tags: ["finance"]
+      tags: ["fin"]
       elementary:
         timestamp_column: "order_date"
 
@@ -266,7 +266,7 @@ models:
     meta:
       owner: "@finance-team"
     config:
-      tags: ["finance", "sales"]
+      tags: ["fin", "sales"]
       elementary:
         timestamp_column: "order_date"
     columns:
@@ -296,7 +296,7 @@ models:
     meta:
       owner: "@finance-team"
     config:
-      tags: ["finance", "sales", "real_time"]
+      tags: ["fin", "sales", "real_time"]
       elementary:
         timestamp_column: "order_date"
     columns:
